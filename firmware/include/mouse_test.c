@@ -26,6 +26,7 @@ static uint8_t  mt_buttons;             // Current button state
 static uint8_t  mt_buttons_seen;        // Buttons pressed since last line
 static uint32_t mt_reports;             // Number of reports received
 static bool     mt_changed;
+static uint8_t  mt_line_len;            // Length of the value line on screen, 0 = none
 
 static const char * const mt_text[2][6] = {
   { // English
@@ -85,10 +86,10 @@ static bool mt_key_pressed(uart_inst_t * com) {
 }
 
 static void mt_post_line(uart_inst_t * com, uint8_t lang) {
-  char line[96];
+  char line[112];
   uint8_t b = mt_buttons | mt_buttons_seen;
 
-  snprintf(line, sizeof(line), "dX:%+4ld dY:%+4ld %s:%+6ld/%+6ld %s:%+4ld [%c%c%c%c%c] n:%lu\n",
+  snprintf(line, sizeof(line), "\rdX:%+4ld dY:%+4ld %s:%+6ld/%+6ld %s:%+4ld [%c%c%c%c%c] n:%lu",
            (long) mt_dx, (long) mt_dy,
            mt_text[lang][4], (long) mt_px, (long) mt_py,
            mt_text[lang][5], (long) mt_wheel,
@@ -99,12 +100,26 @@ static void mt_post_line(uart_inst_t * com, uint8_t lang) {
            ( b & MOUSE_BUTTON_FORWARD )  ? '5' : '-',
            (unsigned long) mt_reports);
 
+  // One more line after movement/click so dX/dY and buttons fall back to idle
+  bool again = mt_dx || mt_dy || ( mt_buttons_seen != mt_buttons );
+
   mt_dx = 0;
   mt_dy = 0;
   mt_buttons_seen = 0;
-  mt_changed = false;
+  mt_changed = again;
+
+  // Overwrite the same line; blank out what is left of a longer previous line
+  uint8_t len = (uint8_t) strlen(line) - 1;
+  uint8_t pad = mt_line_len > len ? mt_line_len - len : 0;
+  mt_line_len = len;
 
   mt_puts(com, line);
+  for ( uint8_t i = 0; i < pad; i++ ) { mt_putc(com, ' '); }
+}
+
+// Leave the value line before printing a status message
+static void mt_end_line(uart_inst_t * com) {
+  if ( mt_line_len ) { mt_puts(com, "\n"); mt_line_len = 0; }
 }
 
 void mouse_test(uart_inst_t * com) {
@@ -116,6 +131,7 @@ void mouse_test(uart_inst_t * com) {
   mt_buttons = mt_buttons_seen = 0;
   mt_reports = 0;
   mt_changed = true;
+  mt_line_len = 0;
 
   mt_key_pressed(com);                    // Drop the Enter of the menu input
   mt_puts(com, "\n");
@@ -131,6 +147,7 @@ void mouse_test(uart_inst_t * com) {
 
     int8_t mice = mouse_data.mouse_count > 0 ? 1 : 0;
     if ( mice != mice_prev ) {
+      mt_end_line(com);
       if      ( mice )           { mt_puts(com, mt_text[lang][2]); }
       else if ( mice_prev == 1 ) { mt_puts(com, mt_text[lang][3]); mt_puts(com, mt_text[lang][1]); }
       else                       { mt_puts(com, mt_text[lang][1]); }
@@ -145,6 +162,7 @@ void mouse_test(uart_inst_t * com) {
   }
 
   mouse_test_active = false;
+  mt_end_line(com);
 
   // Drop what the test collected so the mouse does not jump on return
   mouse_data.rmpkt.x = 0;

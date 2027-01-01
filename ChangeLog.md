@@ -27,3 +27,6 @@ Initial Release.
 - USB host task keeps running while the test prints, so no movement is lost.
 - Build: `ushort` typedef added (Linux arm-none-eabi toolchain), build type no longer forced to Debug.
 - Version revision unchanged on purpose, so stored settings are not reset on update.
+
+## Version 1.3.3-mt2 (fork sfambach)
+- Mouse test: values overwrite one line via carriage return instead of scrolling; leftovers of a longer previous line are blanked.
