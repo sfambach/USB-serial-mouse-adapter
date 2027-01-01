@@ -57,6 +57,8 @@ This PCB is the version I had made with the mindset of it being the default/one 
 #### Phat Cases:
 [<img align="center" alt="externalcase" width="320px" src="https://raw.githubusercontent.com/LimeProgramming/USB-serial-mouse-adapter/main/images/external_reander_s.webp" />](https://raw.githubusercontent.com/LimeProgramming/USB-serial-mouse-adapter/main/images/external_reander.png)[<img align="center" alt="internalcase" width="320px" src="https://raw.githubusercontent.com/LimeProgramming/USB-serial-mouse-adapter/main/images/Internal_render_s.webp" />](https://raw.githubusercontent.com/LimeProgramming/USB-serial-mouse-adapter/main/images/Internal_render.png)
 
+**Slot bracket (fork addition):** 3D-printable PC slot bracket with the DB9 through the bracket and a USB-A panel socket (to J3) below, see [cases/Phat Board/Slot Bracket](cases/Phat%20Board/Slot%20Bracket/README.md). Not printed and test-fitted yet.
+
 ### Slim:
 [<img align="center" alt="SLIM_PCB" width="650px" src="https://raw.githubusercontent.com/LimeProgramming/USB-serial-mouse-adapter/main/images/slim_readme_s.webp"/>](https://raw.githubusercontent.com/LimeProgramming/USB-serial-mouse-adapter/main/images/slim_readme.png)
 
