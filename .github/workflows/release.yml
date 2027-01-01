@@ -1,0 +1,31 @@
+name: release
+# Creates tag + release with the UF2 firmware files.
+# Start: Actions > release > Run workflow (version, e.g. 1.3.4).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Firmware version, must match V_FULL and binary/usb-2-232-ver_<version>_DE/EN.uf2'
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check version
+        run: |
+          grep -q "V_FULL \"${{ inputs.version }}\"" firmware/include/version.h
+          test -f "binary/usb-2-232-ver_${{ inputs.version }}_DE.uf2"
+          test -f "binary/usb-2-232-ver_${{ inputs.version }}_EN.uf2"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: ${{ inputs.version }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          body_path: .github/release-notes.md
+          files: |
+            binary/usb-2-232-ver_${{ inputs.version }}_DE.uf2
+            binary/usb-2-232-ver_${{ inputs.version }}_EN.uf2
