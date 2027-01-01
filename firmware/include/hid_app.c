@@ -14,6 +14,7 @@
 #include "utils.h"
 #include "ctypes.h"
 #include "hid_app.h"
+#include "mouse_test.h"
 #include <default_config.h>
 
 /*---------------------------------------*/
@@ -124,6 +125,9 @@ void tuh_hid_report_received_cb(uint8_t dev_addr, uint8_t instance, uint8_t cons
     {   
         // ==========  Handle Mouse Reports ==========
         case HID_ITF_PROTOCOL_MOUSE:   
+            // Terminal mouse test gets the raw reports
+            if ( mouse_test_active ) { mouse_test_feed( (hid_mouse_report_t const*) report ); break; }
+
             // If the serial terminal is not open
             if ( mouse_data.serial_state > 0 ) {  break; }
 
@@ -209,6 +213,9 @@ void process_generic_report(uint8_t dev_addr, uint8_t instance, uint8_t const* r
                 // Turn on Alert LED
                 gpio_put(LED_ALERT, 1);       
             }
+
+            // Terminal mouse test gets the raw reports
+            if ( mouse_test_active ) { mouse_test_feed( (hid_mouse_report_t const*) report ); break; }
 
             // Process the hopefully mouse report
             process_mouse_report((hid_mouse_report_t const*) report); 
