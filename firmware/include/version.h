@@ -5,6 +5,6 @@
 #define V_MINOR 3
 #define V_REVISION 3
 
-#define V_FULL "1.3.3"
+#define V_FULL "1.3.3-mt1"
 
 #endif // VERSION_H_

@@ -16,8 +16,6 @@ set(FAMILY rp2040)
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
-set(CMAKE_BUILD_TYPE Debug)
-
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
@@ -40,6 +38,7 @@ add_executable(usb-2-232
   include/serial.c
   include/utils.c
   include/core_1.c
+  include/mouse_test.c
 )
 
 # Make sure TinyUSB can find tusb_config.h

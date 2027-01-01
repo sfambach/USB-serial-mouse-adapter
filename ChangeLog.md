@@ -22,3 +22,8 @@ Initial Release.
 - PWR LED now flashes while the adapter is in serial terminal mode.
 - While adapter is in serial terminal mode changes to the dip-switches are ignored. This was an easy way to ruin your day before!
 - Changed how Coasting movement type worked. Should feel the same but work more consistently.
+## Version 1.3.3-mt1 (fork sfambach)
+- New main menu entry "5: Mouse Test" / "5: Maustest" in the serial terminal: shows raw USB mouse data (movement dX/dY, summed position, wheel, buttons L M R 4 5, report count), reports "no mouse detected" and returns to the menu on any key. Output only on change, max. about every 300 ms, so it stays readable at 1200 baud.
+- USB host task keeps running while the test prints, so no movement is lost.
+- Build: `ushort` typedef added (Linux arm-none-eabi toolchain), build type no longer forced to Debug.
+- Version revision unchanged on purpose, so stored settings are not reset on update.

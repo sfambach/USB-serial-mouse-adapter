@@ -9,6 +9,7 @@
 #include "utils.h"
 #include "ctypes.h"
 #include "serial.h"
+#include "mouse_test.h"
 #include "version.h"
 #include <default_config.h>
 
@@ -282,7 +283,7 @@ const char terminal_menu_headings[2][5][36] = {
 
 const char terminal_menus[2][5][248] = {
 { // English
-  { "1: Mouse Travel\n2: Mouse Buttons\n3: Serial Settings\n4: Firmware\n0: Exit\n" },
+  { "1: Mouse Travel\n2: Mouse Buttons\n3: Serial Settings\n4: Firmware\n5: Mouse Test\n0: Exit\n" },
   { "1: List Config\n2: XY Travel\n3: X Travel\n4: Y Travel\n5: Invert X\n6: Invert Y\n7: Movement Type\n8: Cosine Smoothing\n0: Back\n" },
   { "1: List Config\n2: Swap Left and Right\n3: Use Forward and Backward\n4: Swap Forward and Backward\n0: Back\n" },
   { "1: List Config\n2: Format\n3: Baud Rate\n4: Mouse Type\n0: Back\n" },
@@ -290,7 +291,7 @@ const char terminal_menus[2][5][248] = {
 },
 
 { // German
-  { "1: Mausbewegung\n2: Maustasten\n3: Seriell-Einstellungen\n4: Firmware\n0: Beenden\n" },
+  { "1: Mausbewegung\n2: Maustasten\n3: Seriell-Einstellungen\n4: Firmware\n5: Maustest\n0: Beenden\n" },
   { "1: Konfiguration anzeigen\n2: Zeigergeschwindigkeit in XY Richtung\n3: Zeigergeschwindigkeit in X Richtung\n4: Zeigergeschwindigkeit in Y Richtung\n5: X Invertieren\n6: Y Invertieren\n7: Bewegungsmodus\n8: Dynamische Empfindlichkeit\n0: Zurück\n" },
   { "1: Konfiguration anzeigen\n2: Links & Rechts tauschen\n3: Seitliche Knöpfe für Links und Rechts verwenden\n4: Seitliche Knöpfe tauschen\n0: Zurück\n" },
   { "1: Konfiguration anzeigen\n2: Stop-bit Format\n3: BaudRate\n4: Maustyp\n0: Zurück\n" },
@@ -299,7 +300,7 @@ const char terminal_menus[2][5][248] = {
 };
 
 const uint8_t terminal_valids[5][8] = {
-  { 1, 2, 3, 4},
+  { 1, 2, 3, 4, 5},
   { 1, 2, 3, 4, 5, 6, 7, 8},
   { 1, 2, 3, 4},
   { 1, 2, 3, 4},
@@ -1448,7 +1449,8 @@ void serial_terminal(uart_inst_t * com, uint64_t ddd) {
                 bool valid = term_menu_option_valid(term_bufferi, menu_level);        // Is entered menu option valid
 
                 if ( valid ) {
-                    if ( menu_level == 0 )  { menu_level = term_bufferi; } 
+                    if ( menu_level == 0 && term_bufferi == 5 ) { mouse_test(com); }
+                    else if ( menu_level == 0 )  { menu_level = term_bufferi; } 
                     else                    { term_handle_options(com, menu_level, term_bufferi); }
 
                 }

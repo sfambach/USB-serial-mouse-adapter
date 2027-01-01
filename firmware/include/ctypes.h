@@ -5,6 +5,9 @@
 
 #include "pico.h"
 
+// ushort is only defined by newlib with __MISC_VISIBLE (not on every toolchain)
+typedef unsigned short ushort;
+
 
 /* -------------------- Some Basic emums -------------------- */
 
